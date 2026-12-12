@@ -273,7 +273,7 @@ jobs:
     strategy:
       matrix:
         CC: ["gcc"]
-        TLS: ["no", "openssl", "mbedtls", "gnutls"]
+        TLS: ["no", "openssl", "mbedtls", "gnutls", "tinydtls"]
     steps:
       - uses: actions/checkout@v6
       - name: setup
@@ -456,7 +456,7 @@ jobs:
 
   other-build:
     needs: do-caches
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     strategy:
       matrix:
         OS: ["contiki", "lwip", "riot", "zephyr"]
