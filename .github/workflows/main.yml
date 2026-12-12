@@ -92,7 +92,7 @@ jobs:
       - name: download Zephyr
         if: steps.cache_zephyr.outputs.cache-hit != 'true'
         run: |
-          rm -rf "$RUNNER_TEMP/download//download/zephyrproject"
+          rm -rf "$RUNNER_TEMP/download/zephyrproject"
           mkdir -p "$RUNNER_TEMP/download"
           cd "$RUNNER_TEMP/download"
           python3 -m venv zephyrproject/.venv
@@ -280,6 +280,7 @@ jobs:
         run: |
           sudo dpkg --add-architecture i386
           sudo apt-get update && sudo apt-get install -y libcunit1-dev libtool libtool-bin exuberant-ctags build-essential libc6-dev-i386 libcunit1-dev:i386 pkg-config:i386 libssl-dev:i386 libmbedtls-dev:i386 libgnutls28-dev:i386 pkgconf-bin:i386
+          if [ ${{matrix.TLS}} = tinydtls ] ; then git submodule init ; git submodule update ; fi
           ./autogen.sh
       - name: configure no-TLS
         if: matrix.TLS == 'no'
@@ -291,7 +292,6 @@ jobs:
         if: matrix.TLS != 'no'
         run: |
           mkdir build-${{matrix.TLS}}-${{matrix.CC}}
-          if [ ${{matrix.TLS}} = tinydtls ] ; then git submodule init ; git submodule update ; fi
           cd build-${{matrix.TLS}}-${{matrix.CC}}
           "$GITHUB_WORKSPACE/configure" --disable-silent-rules --disable-documentation --enable-examples --enable-tests --with-${{matrix.TLS}} --enable-sanitizer CC=${{matrix.CC}} --build=i386 CFLAGS="-DCOAP_FORCE_TICKS_TO_UINT -m32"
       - name: compile
@@ -508,7 +508,7 @@ jobs:
           rm -f examples/zephyr/zephyrproject
           mkdir -p examples/zephyr/zephyrproject
           cp -a $RUNNER_TEMP/download/zephyrproject examples/zephyr
-          (cd examples/zephyr ; python3 -m venv zephyrproject/.venv ; . zephyrproject/.venv/bin/activate ; pip install west)
+          (cd examples/zephyr ; . zephyrproject/.venv/bin/activate)
           (cd examples/zephyr/zephyrproject/zephyr/zephyr-sdk* ; cmake -P cmake/zephyr_sdk_export.cmake)
       - name: compile
         run: |
