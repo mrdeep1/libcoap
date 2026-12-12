@@ -291,7 +291,7 @@ jobs:
       - name: configure TLS
         if: matrix.TLS != 'no'
         run: |
-          if [ ${{matrix.TLS}} = tinydtls ] ; (cd ext/tinydtls ; ./autogen.sh) ; fi
+          if [ ${{matrix.TLS}} = tinydtls ] ; then (cd ext/tinydtls ; ./autogen.sh) ; fi
           mkdir build-${{matrix.TLS}}-${{matrix.CC}}
           cd build-${{matrix.TLS}}-${{matrix.CC}}
           "$GITHUB_WORKSPACE/configure" --disable-silent-rules --disable-documentation --enable-examples --enable-tests --with-${{matrix.TLS}} --enable-sanitizer CC=${{matrix.CC}} --build=i386 CFLAGS="-DCOAP_FORCE_TICKS_TO_UINT -m32"
