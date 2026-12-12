@@ -291,8 +291,8 @@ jobs:
         if: matrix.TLS != 'no'
         run: |
           mkdir build-${{matrix.TLS}}-${{matrix.CC}}
-          cd build-${{matrix.TLS}}-${{matrix.CC}}
           if [ ${{matrix.TLS}} = tinydtls ] ; then git submodule init ; git submodule update ; fi
+          cd build-${{matrix.TLS}}-${{matrix.CC}}
           "$GITHUB_WORKSPACE/configure" --disable-silent-rules --disable-documentation --enable-examples --enable-tests --with-${{matrix.TLS}} --enable-sanitizer CC=${{matrix.CC}} --build=i386 CFLAGS="-DCOAP_FORCE_TICKS_TO_UINT -m32"
       - name: compile
         run: |
@@ -508,7 +508,7 @@ jobs:
           rm -f examples/zephyr/zephyrproject
           mkdir -p examples/zephyr/zephyrproject
           cp -a $RUNNER_TEMP/download/zephyrproject examples/zephyr
-          (cd examples/zephyr ; python3 -m env  zephyrproject/.venv ; . zephyrproject/.venv/bin/activate ; pip install west)
+          (cd examples/zephyr ; python3 -m venv zephyrproject/.venv ; . zephyrproject/.venv/bin/activate ; pip install west)
           (cd examples/zephyr/zephyrproject/zephyr/zephyr-sdk* ; cmake -P cmake/zephyr_sdk_export.cmake)
       - name: compile
         run: |
