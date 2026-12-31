@@ -118,7 +118,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-        fetch-depth: 0
+          fetch-depth: 0
       - name: setup
         run: |
           sudo apt-get update && sudo apt-get install -y libc6-dev-i386 lib32stdc++-13-dev
